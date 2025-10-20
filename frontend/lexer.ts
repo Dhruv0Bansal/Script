@@ -6,6 +6,7 @@ export enum TokenType{
     CloseParen,
     BinaryOperator,
     Let,
+    EOF,
 }
 
 const KEYWORDS: Record<string,TokenType>={
@@ -71,8 +72,9 @@ export function tokenize(sourceCode:string):Token[]{
             src.shift()
         }
     }
+  tokens.push(createToken("EOF",TokenType.EOF))
+return tokens
 
-    return tokens
 }
 
 const soure= await Deno.readTextFile("./test.txt");
