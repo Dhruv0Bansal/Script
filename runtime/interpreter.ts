@@ -68,7 +68,7 @@ export function evaluate(astNode: Stmt): RuntimeVal {
     case "Program":
       return eval_program(astNode as Program);
 
-    // Handle unimplimented ast types as error.
+    
     default:
       console.error(
         "This AST Node has not yet been setup for interpretation.",
