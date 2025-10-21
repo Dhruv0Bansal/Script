@@ -3,7 +3,8 @@ import {
   BinaryExpression,
   Expr,
   Identifier,
-  NumberLiteral,
+  Nullliteral,
+ NumberLiteral,
   Program,
   Stmt,
 } from "./ast.ts";
@@ -82,12 +83,11 @@ export default class Parser {
   private parse_additive_expr(): Expr {
     let left = this.parse_multiplicitave_expr();
 
-    while (this.at() && (this.at().value=="+" || this.at().value=="-")
-) {
+    while (this.at().value == "+" || this.at().value == "-") {
       const operator = this.eat().value;
       const right = this.parse_multiplicitave_expr();
       left = {
-        type : "BinaryExpression",
+        type: "BinaryExpression",
         left,
         right,
         operator,
@@ -102,12 +102,12 @@ export default class Parser {
     let left = this.parse_primary_expr();
 
     while (
-      this.at() && (this.at().value=="/" || this.at().value=="*" || this.at().value=="%")
+      this.at().value == "/" || this.at().value == "*" || this.at().value == "%"
     ) {
       const operator = this.eat().value;
       const right = this.parse_primary_expr();
       left = {
-        type : "BinaryExpression",
+        type: "BinaryExpression",
         left,
         right,
         operator,
@@ -130,14 +130,18 @@ export default class Parser {
     switch (tk) {
       // User defined values.
       case TokenType.Identifier:
-        return { type : "Identifier", symbol: this.eat().value } as Identifier;
+        return { type: "Identifier", symbol: this.eat().value } as Identifier;
+
+      case TokenType.Null:
+        this.eat(); // advance past null keyword
+        return { kind: "NullLiteral", value: "null" } as NullLiteral;
 
       // Constants and Numeric Constants
       case TokenType.Number:
         return {
-          type : "NumberLiteral",
+          kind: "NumericLiteral",
           value: parseFloat(this.eat().value),
-        } as NumberLiteral;
+        } as NumericLiteral;
 
       // Grouping Expressions
       case TokenType.OpenParen: {

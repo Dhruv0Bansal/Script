@@ -6,7 +6,8 @@ export type NodeType="Program" |
   "BinaryExpression" | 
   "UnaryExpression" |
    "CallExpression" | 
-   "FunctionDeclaration"
+   "FunctionDeclaration" |
+   "Nullliteral"
    ;
 
 
@@ -42,3 +43,8 @@ export interface NumberLiteral extends Expr {
     type: "NumberLiteral";
     value: number;
 }
+
+export interface Nullliteral extends Expr {
+    type: "Nullliteral";
+    value: null;
+}   
